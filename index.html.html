@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detektif Teks: Sudah Besar!</title>
+<style>
+:root{--biru:#5cc4f5;--tua:#14486b;--kuning:#ffd93d;--hijau:#4cc96f;--oranye:#ff9f5a;--merah:#ff6b6b;--ungu:#9b7bea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Comic Sans MS","Chalkboard SE","Comic Neue",Nunito,system-ui,sans-serif;color:var(--tua);background:linear-gradient(#bfe9ff,#fff7d6 60%,#e2f8df) fixed;font-size:18px;line-height:1.6}
+header{position:sticky;top:0;z-index:5;background:#fffffff2;box-shadow:0 4px 14px #14486b22;padding:8px 12px}
+.bar{max-width:1000px;margin:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.prog{max-width:1000px;margin:6px auto 0;height:14px;background:#e4f1f8;border-radius:20px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--hijau),var(--kuning),var(--oranye));transition:width .5s}
+.info{text-align:center;font-size:13px}
+button{font:inherit;font-weight:bold;color:var(--tua);border:0;border-radius:18px;padding:10px 18px;background:var(--kuning);box-shadow:0 4px 0 #0002;cursor:pointer;transition:transform .15s}
+button:hover{transform:translateY(-2px)}button:active{transform:translateY(2px);box-shadow:none}
+button.b{background:var(--biru)}button.g{background:var(--hijau)}button.o{background:var(--oranye)}button.w{background:#fff;border:3px solid var(--biru)}
+button.on{outline:4px solid var(--tua)}
+button.big{font-size:23px;padding:15px 30px}
+main{max-width:1000px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:26px;padding:20px;margin-bottom:16px;box-shadow:0 8px 22px #14486b1c;animation:muncul .4s ease}
+@keyframes muncul{from{opacity:0;transform:translateY(14px)}}
+@keyframes apung{50%{transform:translateY(-8px)}}
+h1{font-size:clamp(30px,6vw,52px);text-align:center;color:#e8681c;text-shadow:3px 3px 0 var(--kuning);line-height:1.2}
+h2{font-size:26px;margin-bottom:8px}h3{margin:14px 0 6px;color:#1b79ad}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.center{justify-content:center;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:10px 0}
+.tile{border-radius:20px;padding:14px;background:#eef9ff;border:3px solid #bfe6fb}
+.tile.y{background:#fffbe3;border-color:#ffe789}.tile.gr{background:#edfbf0;border-color:#b2e9c0}.tile.or{background:#fff2e8;border-color:#ffcfaa}
+.art{width:100%;max-width:260px;display:block;margin:auto}.art.hero{max-width:200px;animation:apung 3s ease-in-out infinite}
+.s{cursor:pointer;border-radius:8px;padding:2px 3px;transition:background .3s}.s:hover{background:#e5f5ff}
+.utama{background:#ffe566!important;box-shadow:0 2px 0 #e0a800}.jelas{background:#cdf3d6!important}.penting{background:#ffd2b0!important}.bukti{background:#d9ccff!important;box-shadow:0 0 0 3px var(--ungu)}
+.kata{color:#7a45d1;font-weight:bold;border-bottom:3px dashed var(--ungu);cursor:pointer}
+.fb{border-radius:16px;padding:10px 14px;margin:8px 0;display:none}.fb.ok{display:block;background:#ddf7e3}.fb.no{display:block;background:#ffe3df}
+.opsi{display:block;width:100%;text-align:left;margin:8px 0;background:#fff;border:3px solid #bfe6fb}
+.opsi.benar{background:#bdefc9;border-color:var(--hijau)}.opsi.salah{background:#ffd0cb;border-color:var(--merah)}
+button:disabled{cursor:default;opacity:.85;transform:none}
+.step{padding:7px 12px;font-size:15px}
+dialog{border:5px solid var(--kuning);border-radius:26px;padding:20px;width:min(430px,92vw);margin:auto;color:var(--tua);text-align:center}
+dialog::backdrop{background:#14486b99}
+.star{font-size:40px}.hide{display:none}
+p+p{margin-top:8px}
+.art{max-width:330px;border-radius:24px;filter:drop-shadow(0 9px 8px #14486b35);margin-bottom:12px;transition:transform .25s}
+.art:hover{transform:scale(1.04) rotate(-1deg)}
+.art *{transform-box:fill-box}
+.napas{animation:napas 2.6s ease-in-out infinite}.kedip{transform-origin:center;animation:kedip 4s infinite}
+.melayang{animation:apung 3s ease-in-out infinite}.kelip{transform-origin:center;animation:kelip 1.8s ease-in-out infinite}
+@keyframes napas{50%{transform:translateY(-3px)}}@keyframes kedip{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes kelip{50%{transform:scale(1.2) rotate(12deg)}}
+.card{border:4px solid #fff;box-shadow:0 8px 0 #bfe4f5,0 16px 26px #14486b25}
+button{background-image:linear-gradient(#ffffff90,#ffffff00 55%);box-shadow:0 6px 0 #14486b38,0 8px 12px #0001}
+button:active{transform:translateY(5px);box-shadow:0 1px 0 #14486b38}
+.tile{box-shadow:0 5px 0 #14486b18}
+.bola,.star{display:inline-flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:50%;font-size:40px;background:radial-gradient(circle at 32% 25%,#fff,#bfeaff 50%,#58b7ec);box-shadow:0 7px 0 #14486b30,inset -4px -6px 10px #14486b30}
+.pulau:nth-child(odd) .bola{animation:apung 2.8s ease-in-out infinite}.pulau:nth-child(even) .bola{animation:apung 3.4s ease-in-out infinite}
+.konfeti{position:fixed;top:-30px;z-index:99;pointer-events:none;font-size:24px;animation:jatuh 2.4s linear forwards}
+@keyframes jatuh{to{transform:translateY(110vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.chip{display:inline-block;background:var(--kuning);border-radius:20px;padding:2px 14px;font-weight:bold;font-size:15px}
+.home{padding:30px 20px}.home .art{max-width:300px;margin:18px auto}.home p{margin:8px 0 18px}.sub{font-size:20px;font-weight:bold;color:#1b79ad;margin-top:8px}
+.kartu{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.kecil{font-size:16px;padding:10px;text-align:center}
+.card .art{max-width:300px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="kulit" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff0dd"/><stop offset=".55" stop-color="#ffcb9a"/><stop offset="1" stop-color="#e0935f"/></radialGradient><radialGradient id="rambut" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#8a5a44"/><stop offset=".55" stop-color="#4a2c20"/><stop offset="1" stop-color="#24130d"/></radialGradient><radialGradient id="merah" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffb3a8"/><stop offset=".55" stop-color="#ff6257"/><stop offset="1" stop-color="#c42f35"/></radialGradient><radialGradient id="biru" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#c4efff"/><stop offset=".55" stop-color="#42b4f0"/><stop offset="1" stop-color="#1670b8"/></radialGradient><radialGradient id="hijau" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#c9f7c0"/><stop offset=".55" stop-color="#48c76a"/><stop offset="1" stop-color="#1e8745"/></radialGradient><radialGradient id="kuning" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fffbd0"/><stop offset=".55" stop-color="#ffd32e"/><stop offset="1" stop-color="#e59400"/></radialGradient><radialGradient id="ungu" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#e2d4ff"/><stop offset=".55" stop-color="#9a74ee"/><stop offset="1" stop-color="#5b3bb0"/></radialGradient><radialGradient id="oranye" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffe0bd"/><stop offset=".55" stop-color="#ff9440"/><stop offset="1" stop-color="#d65a0c"/></radialGradient><radialGradient id="putih" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f2f7ff"/><stop offset="1" stop-color="#bfd0e6"/></radialGradient><radialGradient id="coklat" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#e8bd8c"/><stop offset=".55" stop-color="#b9784a"/><stop offset="1" stop-color="#7a4724"/></radialGradient><linearGradient id="langit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fdcff"/><stop offset="1" stop-color="#f2fcff"/></linearGradient><linearGradient id="dinding" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2c4"/><stop offset="1" stop-color="#fff6ea"/></linearGradient><linearGradient id="lembut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9ccff"/><stop offset="1" stop-color="#f8f3ff"/></linearGradient><linearGradient id="senja" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd0e0"/><stop offset="1" stop-color="#fff4f7"/></linearGradient><linearGradient id="krem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe99a"/><stop offset="1" stop-color="#fffbe6"/></linearGradient><linearGradient id="rumput" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9be27c"/><stop offset="1" stop-color="#4fb85a"/></linearGradient><linearGradient id="lantai" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b77d"/><stop offset="1" stop-color="#c58a54"/></linearGradient></defs></svg>
+<header>
+ <div class="bar">
+  <button class="w step" data-go="home">🏠 Beranda</button>
+  <button class="b step" data-go="materi">📚 Materi</button>
+  <button class="g step" data-go="alur">🕵️ Petualangan</button>
+  <button class="o step" data-go="kuis">🎯 Kuis</button>
+  <button class="w step" id="mute">🔊 Suara</button>
+  </div>
+ <div class="prog"><i id="pbar"></i></div>
+ <div class="info" id="pinfo"></div>
+</header>
+<main id="app"></main>
+<footer style="text-align:center;font-size:14px;padding:12px">Oleh: Nyoman Luna Awandhari Kirana (2411031140)</footer>
+<dialog id="dlg"><div id="dbody"></div><button class="g" onclick="dlg.close()">Tutup ✔</button></dialog>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const app=$('#app'), dlg=$('#dlg');
+/* ---------- SUARA ---------- */
+let mute=false, ac;
+function bunyi(t){ if(mute)return; try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+ const n={klik:[520],benar:[523,659,784],salah:[260,200],selesai:[523,659,784,1047,784,1047]}[t];
+ n.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),w=ac.currentTime+i*.11;o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.12,w);g.gain.exponentialRampToValueAtTime(.001,w+.16);o.connect(g).connect(ac.destination);o.start(w);o.stop(w+.17)})}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('button,.s,.kata'))bunyi('klik')});
+$('#mute').onclick=e=>{mute=!mute;e.target.textContent=mute?'🔇 Senyap':'🔊 Suara'};
+/* ---------- ILUSTRASI SVG 3D ---------- */
+const bayang=(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r/5}" fill="#000" opacity=".18"/>`;
+const mata=x=>`<g class="kedip"><ellipse cx="${x}" cy="20" rx="6.5" ry="8" fill="#fff"/><circle cx="${x+1}" cy="21" r="5" fill="#2b1a14"/><circle cx="${x+3}" cy="18.5" r="2" fill="#fff"/></g>`;
+const anak=(x,y,baju,cewek)=>`${bayang(x,y+102,34)}<g transform="translate(${x},${y})"><g class="napas">
+<rect x="-17" y="72" width="13" height="27" rx="6" fill="url(#biru)"/><rect x="4" y="72" width="13" height="27" rx="6" fill="url(#biru)"/>
+<ellipse cx="-13" cy="99" rx="13" ry="7" fill="url(#merah)"/><ellipse cx="13" cy="99" rx="13" ry="7" fill="url(#merah)"/>
+<path d="M-18 50Q-40 58-36 76M18 50Q40 56 38 40" stroke="url(#kulit)" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="-36" cy="76" r="7" fill="url(#kulit)"/><circle cx="38" cy="40" r="7" fill="url(#kulit)"/>
+<path d="M-17 46Q0 36 17 46L${cewek?'29 82Q0 91-29 82':'21 80Q0 86-21 80'}Z" fill="url(#${baju})"/>
+${cewek?'<circle cx="-34" cy="12" r="14" fill="url(#rambut)"/><circle cx="34" cy="12" r="14" fill="url(#rambut)"/>':''}
+<circle cx="-31" cy="20" r="7" fill="url(#kulit)"/><circle cx="31" cy="20" r="7" fill="url(#kulit)"/><circle cy="15" r="33" fill="url(#kulit)"/>
+<path d="M-34 15Q-37-24 0-23Q37-24 34 15Q27-2 12-4Q2 8-18 5Q-29 5-34 15Z" fill="url(#rambut)"/><path d="M-20-13Q-5-22 12-17" stroke="#fff" stroke-width="4" opacity=".3" fill="none" stroke-linecap="round"/>
+${cewek?'<circle cx="-28" cy="-2" r="6" fill="url(#kuning)"/><circle cx="28" cy="-2" r="6" fill="url(#kuning)"/>':''}
+${mata(-12)}${mata(12)}<ellipse cx="-21" cy="31" rx="6" ry="4" fill="#ff7b86" opacity=".55"/><ellipse cx="21" cy="31" rx="6" ry="4" fill="#ff7b86" opacity=".55"/>
+<path d="M-9 33Q0 47 9 33Z" fill="#9c2f35"/><path d="M-4 40Q0 36 5 40Q0 43-4 40Z" fill="#ff8d93"/></g></g>`;
+const bintang=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path class="kelip" d="M0-18L5-6L18-5L8 4L11 17L0 10L-11 17L-8 4L-18-5L-5-6Z" fill="url(#kuning)" stroke="url(#kuning)" stroke-width="4" stroke-linejoin="round"/></g>`;
+const balon=(x,y,w)=>`<g class="melayang"><path d="M${x} ${y}v34" stroke="#789" fill="none"/><ellipse cx="${x}" cy="${y}" rx="12" ry="15" fill="url(#${w})"/><ellipse cx="${x-4}" cy="${y-6}" rx="3" ry="5" fill="#fff" opacity=".7"/></g>`;
+const awan=(x,y)=>`<g class="melayang" fill="url(#putih)"><circle cx="${x}" cy="${y}" r="11"/><circle cx="${x+14}" cy="${y-6}" r="14"/><circle cx="${x+29}" cy="${y}" r="10"/><rect x="${x}" y="${y}" width="29" height="11"/></g>`;
+const bingkai=(isi,label,bg='langit',tanah='rumput')=>`<svg class="art" viewBox="0 0 240 170" role="img" aria-label="${label}"><rect width="240" height="170" rx="24" fill="url(#${bg})"/><path d="M0 132Q120 118 240 132V146Q240 170 216 170H24Q0 170 0 146Z" fill="url(#${tanah})"/>${isi}</svg>`;
+const ART={
+ kamar:()=>bingkai(`<rect x="160" y="18" width="62" height="48" rx="8" fill="url(#coklat)"/><rect x="166" y="24" width="50" height="36" rx="4" fill="url(#langit)"/><circle cx="202" cy="36" r="8" fill="url(#kuning)"/>${bayang(170,142,65)}<rect x="212" y="66" width="18" height="72" rx="8" fill="url(#coklat)"/><rect x="108" y="100" width="116" height="36" rx="10" fill="url(#ungu)"/><rect x="114" y="87" width="42" height="24" rx="12" fill="url(#putih)"/><rect x="146" y="96" width="76" height="26" rx="10" fill="url(#oranye)"/>${bintang(170,109,.45)}${bintang(200,109,.45)}${anak(62,42,'merah',1)}${bintang(120,40,.8)}`,'Anak menata kamar','dinding','lantai'),
+ bekal:()=>bingkai(`<rect x="150" y="18" width="70" height="8" rx="4" fill="url(#coklat)"/><circle cx="165" cy="12" r="7" fill="url(#hijau)"/><circle cx="200" cy="11" r="8" fill="url(#oranye)"/>${bayang(170,150,62)}<path d="M120 112v38M214 112v38" stroke="url(#coklat)" stroke-width="10"/><rect x="104" y="100" width="128" height="15" rx="7" fill="url(#coklat)"/><rect x="116" y="72" width="70" height="30" rx="11" fill="url(#biru)"/><circle cx="133" cy="72" r="13" fill="url(#putih)"/><circle cx="155" cy="69" r="11" fill="url(#merah)"/><circle cx="173" cy="73" r="10" fill="url(#hijau)"/><rect x="195" y="54" width="22" height="47" rx="9" fill="url(#oranye)"/><rect x="199" y="45" width="14" height="12" rx="4" fill="url(#ungu)"/>${anak(60,42,'hijau')}${bintang(112,32,.6)}`,'Anak menyiapkan bekal','krem','lantai'),
+ adik:()=>bingkai(`${awan(14,28)}${awan(180,34)}${anak(76,42,'biru')}<g transform="translate(66,48) scale(.7)">${anak(150,48,'oranye',1)}</g><g class="melayang"><path d="M122 36C96 19 108 2 122 15C136 2 148 19 122 36Z" fill="url(#merah)"/></g>`,'Kakak membantu adik','senja'),
+ buku:()=>bingkai(`${awan(18,30)}${anak(120,34,'ungu',1)}<path d="M70 92Q96 84 120 100Q144 84 170 92V132Q144 126 120 142Q96 126 70 132Z" fill="url(#oranye)"/><path d="M76 90Q98 84 118 98V135Q98 122 76 125ZM164 90Q142 84 122 98V135Q142 122 164 125Z" fill="url(#putih)"/><path d="M84 100l26 8M84 111l26 8M130 108l26-8M130 119l26-8" stroke="url(#biru)" stroke-width="4" stroke-linecap="round"/>${bintang(40,70)}${bintang(204,50,.8)}${balon(205,90,'merah')}`,'Anak membaca buku'),
+ detektif:()=>bingkai(`${anak(76,44,'coklat')}<g transform="translate(76,44)"><path d="M-33-8Q-28-39 0-39Q28-39 33-8Z" fill="url(#oranye)"/><rect x="-43" y="-12" width="86" height="11" rx="5" fill="url(#coklat)"/></g><g class="melayang"><path d="M180 98l28 30" stroke="url(#oranye)" stroke-width="15" stroke-linecap="round"/><circle cx="158" cy="74" r="34" fill="url(#langit)" stroke="url(#biru)" stroke-width="10"/><path d="M137 66Q143 50 160 49" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><text x="147" y="90" font-size="44" font-weight="bold" fill="url(#ungu)">?</text></g>${bintang(212,34,.8)}${bintang(25,32,.6)}`,'Detektif dengan kaca pembesar','lembut'),
+ juara:()=>bingkai(`${balon(30,40,'merah')}${balon(56,26,'biru')}${balon(212,34,'ungu')}${anak(100,42,'kuning',1)}${bayang(178,140,28)}<path d="M154 70Q132 72 158 96M202 70Q224 72 198 96" stroke="url(#kuning)" stroke-width="7" fill="none"/><path d="M154 62H202Q200 108 178 110Q156 108 154 62Z" fill="url(#kuning)"/><rect x="172" y="108" width="12" height="18" fill="url(#oranye)"/><rect x="158" y="123" width="40" height="15" rx="5" fill="url(#coklat)"/>${bintang(178,81,.7)}${bintang(135,24,.8)}`,'Bintang pencapaian','krem')
+};
+
+ART.lampu=()=>bingkai(`${anak(90,42,'oranye',1)}<g class="melayang"><circle cx="175" cy="60" r="26" fill="url(#kuning)"/><rect x="166" y="84" width="18" height="12" rx="4" fill="url(#coklat)"/><path d="M168 56Q172 46 182 50" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/></g>${bintang(210,28,.7)}${bintang(135,24,.6)}`,'Anak punya ide','krem');
+/* ---------- DATA ---------- */
+const KOSA=[
+['mandiri','🧒','Mampu melakukan sesuatu sendiri.','Aku mandiri, aku memakai sepatu sendiri.'],
+['tanggung jawab','🤝','Mau menyelesaikan tugas yang menjadi bagianmu.','Menyiram tanaman adalah tanggung jawab Beni.'],
+['inisiatif','💡','Mau memulai hal baik tanpa disuruh.','Atas inisiatifnya, Sari menyapu teras.'],
+['telaten','🧵','Sabar, teliti, dan rajin.','Kakak telaten melipat baju.'],
+['disiplin','⏰','Taat pada aturan dan waktu.','Rani disiplin datang tepat waktu.'],
+['jadwal','🗓️','Daftar kegiatan beserta waktunya.','Aku menempel jadwal belajar di dinding.'],
+['efisien','⚡','Tidak membuang waktu atau tenaga.','Menyiapkan tas malam hari membuat pagi lebih efisien.'],
+['gotong royong','👨‍👩‍👧','Bekerja bersama-sama.','Kami gotong royong membersihkan kelas.'],
+['percaya diri','🦁','Yakin pada kemampuan sendiri.','Edo percaya diri bercerita di depan kelas.'],
+['peduli','💗','Memperhatikan dan mau membantu orang lain.','Lani peduli pada adiknya.']];
+const KEY=[['Teks bacaan','📖','Tulisan yang dibaca untuk mendapat cerita atau informasi.'],['Ide pokok','💡','Hal utama yang dibahas dalam satu paragraf.'],['Informasi penting','🔎','Fakta inti dalam bacaan.'],['Kosakata','🔤','Kumpulan kata yang kita kenal.'],['Kalimat utama','⭐','Kalimat yang berisi ide pokok.'],['Kesimpulan','🎁','Ringkasan akhir isi bacaan dengan bahasa sendiri.']];
+const TEKS=[
+ {art:'kamar',s:[['Dina sudah belajar {mandiri}.',1],['Setiap pagi, ia merapikan tempat tidurnya.',0],['Ia juga menyiapkan bekalnya sendiri.',0]]},
+ {art:'adik',s:[['Dina memiliki {tanggung jawab} di rumah.',1],['Sore hari, ia menemani adiknya, Bimo, membaca buku.',0],['Ia {telaten} menunjuk huruf satu per satu.',0]]},
+ {art:'buku',s:[['Dina belajar pukul 19.00 dan tidur pukul 21.00 setiap hari.',0],['Seragam sekolah ia siapkan sebelum tidur dengan {disiplin}.',0],['Jadi, Dina sudah besar dan mandiri.',1]]}];
+function paragraf(i,id){return '<p>'+TEKS[i].s.map((s,j)=>`<span class="s" id="${id}${i}-${j}" data-p="${i}" data-s="${j}">${s[0].replace(/\{(.+?)\}/g,(m,k)=>`<span class="kata" data-k="${k}">${k}</span>`)}</span>`).join(' ')+'</p>'}
+function popup(h){$('#dbody').innerHTML=h;if(!dlg.open)dlg.showModal()}
+function kartu(k){const d=KOSA.find(x=>x[0]===k);popup(`<div class="star">${d[1]}</div><h2>${d[0]}</h2><p><b>Arti:</b> ${d[2]}</p><p><b>Contoh:</b> <i>${d[3]}</i></p><br>`)}
+const acak=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function umpan(el,ok,msg){el.className='fb '+(ok?'ok':'no');el.innerHTML=(ok?'🌟 ':'🤔 ')+msg;bunyi(ok?'benar':'salah')}
+function mini(el,q,ops,benar,why,selesai){const d=document.createElement('div');d.className='tile';d.style.marginTop='10px';d.innerHTML=`<b>${q}</b><div></div><div class="fb"></div>`;
+ acak(ops.map((o,i)=>[o,i])).forEach(([o,i])=>{const b=document.createElement('button');b.className='opsi';b.textContent=o;b.onclick=()=>{const ok=i===benar;b.classList.add(ok?'benar':'salah');umpan(d.querySelector('.fb'),ok,ok?why:'Belum tepat. Coba pilihan lain ya!');if(ok){d.querySelectorAll('button').forEach(x=>x.disabled=true);selesai&&selesai()}};d.children[1].append(b)});el.append(d)}
+/* ---------- PROGRES ---------- */
+const done=new Set(), TOTAL=11;
+function pesta(){for(let i=0;i<26;i++){const s=document.createElement('span');s.className='konfeti';s.textContent=['⭐','🎉','🎈','✨','🌟'][i%5];s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()*.8+'s';document.body.append(s);setTimeout(()=>s.remove(),3400)}}
+function tandai(k){const baru=!done.has(k);done.add(k);progres();if(baru&&k[0]!=='m')pesta()}
+function progres(){const p=Math.round(done.size/TOTAL*100);$('#pbar').style.width=p+'%';$('#pinfo').textContent=`Progres belajar: ${p}% ⭐`}
+/* ---------- BERANDA ---------- */
+function home(){app.innerHTML=`<div class="card center home"><h1>🔍 Detektif Teks:<br>Sudah Besar!</h1><p class="sub">Bahasa Indonesia • Kelas IV • Bab 1</p>${ART.detektif()}<p>Ayo menjadi detektif! Temukan ide pokok dan rahasia di dalam bacaan.</p><button class="big o" data-go="alur">🚀 Mulai Petualangan Belajar</button><div class="row center"><button class="b" data-go="materi">📚 Materi</button><button class="g" data-go="kuis">🎯 Kuis</button><button class="w" id="kunci">🔑 Kata Kunci</button></div></div>`;
+ $('#kunci').onclick=()=>{popup(`<h2>🔑 Kata Kunci</h2><div class="row center">${KEY.map((k,i)=>`<button class="step ${['b','','g','o'][i%4]}" data-kk="${i}">${k[1]} ${k[0]}</button>`).join('')}</div><div class="fb" id="kf"></div>`);$$('[data-kk]').forEach(b=>b.onclick=()=>{const k=KEY[b.dataset.kk];umpan($('#kf'),1,`<b>${k[0]}</b>: ${k[2]}`)})}}
+/* ---------- PEMUTAR SLIDE ---------- */
+function slide(tipe,daftar,i,akhir){const s=daftar[i],kode=tipe+i;
+ app.innerHTML=`<div class="row center">${daftar.map((x,j)=>`<button class="step ${j===i?'on':done.has(tipe+j)?'g':'w'}" data-sl="${j}">${done.has(tipe+j)?'✅':j+1} ${x.nama}</button>`).join('')}</div><div class="card center"><span class="chip">${tipe==='m'?'Materi':'Tahap'} ${i+1} dari ${daftar.length}</span><h2>${s.judul}</h2>${ART[s.art]()}</div><div class="card" id="isi"></div><div class="row center">${i?'<button class="w" id="pre">⬅️ Kembali</button>':''}<button class="big g" id="nxt">${i<daftar.length-1?'Lanjut ➡️':akhir[0]}</button></div>`;
+ const tuntas=()=>{tandai(kode);const b=$$("[data-sl]")[i];b.textContent='✅ '+s.nama};
+ s.isi($('#isi'),tuntas);if(tipe==='m')tandai(kode);
+ $$("[data-sl]").forEach(b=>b.onclick=()=>{slide(tipe,daftar,+b.dataset.sl,akhir);scrollTo(0,0)});
+ if(i)$('#pre').onclick=()=>{slide(tipe,daftar,i-1,akhir);scrollTo(0,0)};
+ $('#nxt').onclick=()=>{i<daftar.length-1?slide(tipe,daftar,i+1,akhir):akhir[1]();scrollTo(0,0)}}
+/* ---------- MATERI ---------- */
+const LETAK=[['📍 Kalimat utama di AWAL',[['Rafi sudah bisa mengurus dirinya sendiri.',1],['Ia mandi tanpa disuruh.',0],['Ia juga memakai seragam sendiri.',0]],'Rafi mengurus diri sendiri'],
+['🏁 Kalimat utama di AKHIR',[['Maya mencuci piringnya.',0],['Ia menyapu kamarnya.',0],['Jadi, Maya rajin membantu di rumah.',1]],'Maya rajin membantu di rumah']];
+const M=[
+{nama:'Ide Pokok',judul:'⭐ Ide Pokok & Kalimat Utama',art:'detektif',isi:el=>{el.innerHTML=`<div class="grid"><div class="tile y">⭐ <b>Kalimat utama</b><br>kalimat yang berisi gagasan paling penting.</div><div class="tile">💡 <b>Ide pokok</b><br>hal utama yang dibahas paragraf.</div><div class="tile gr">🧩 <b>Kalimat penjelas</b><br>memberi contoh, rincian, atau alasan.</div></div><h3>👆 Klik kalimat utamanya!</h3>${LETAK.map(l=>`<div class="tile" style="margin-bottom:10px"><b>${l[0]}</b><p>${l[1].map(s=>`<span class="s" data-u="${s[1]}">${s[0]}</span>`).join(' ')}</p><div class="fb"></div></div>`).join('')}`;
+ $$('#isi [data-u]').forEach(s=>s.onclick=()=>{const u=s.dataset.u==1,t=s.closest('.tile'),i=LETAK.findIndex(l=>l[0]===t.querySelector('b').textContent);s.classList.add(u?'utama':'jelas');umpan(t.querySelector('.fb'),u,u?`Betul, ini kalimat utama. Ide pokoknya: <b>${LETAK[i][2]}</b>.`:'Ini kalimat penjelas. Cari kalimat yang paling umum.')})}},
+{nama:'Informasi Penting',judul:'🔎 Menemukan Informasi Penting',art:'bekal',isi:el=>{el.innerHTML=`<p>Gunakan kata tanya <b>Apa, Siapa, Di mana, Kapan, Mengapa, Bagaimana</b>. Klik satu per satu!</p><div class="tile y">Pada Minggu pagi, Sinta menyiram tanaman di halaman rumah. Ia menyiram pelan-pelan karena ingin tanamannya subur. Gembornya berwarna merah.</div><div class="row">${[['❓ Apa','Menyiram tanaman.'],['👧 Siapa','Sinta.'],['🏡 Di mana','Di halaman rumah.'],['🕖 Kapan','Pada Minggu pagi.'],['🌱 Mengapa','Karena ingin tanamannya subur.'],['🚿 Bagaimana','Dengan pelan-pelan.']].map(a=>`<button class="b step tanya" data-j="${a[1]}">${a[0]}?</button>`).join('')}</div><div class="fb" id="fi"></div><p>✅ <b>Informasi penting</b> = inti cerita. 🎈 <b>Detail kecil</b> = pelengkap, seperti warna gembor.</p>`;
+ $$('.tanya').forEach(b=>b.onclick=()=>umpan($('#fi'),1,b.dataset.j));mini(el,'Mana yang detail kecil?',['Gembornya berwarna merah','Sinta menyiram tanaman','Sinta ingin tanamannya subur'],0,'Betul! Warna gembor tidak mengubah inti cerita.')}},
+{nama:'Kosakata',judul:'🔤 Kosakata Baru',art:'lampu',isi:el=>{el.innerHTML=`<p>Menebak arti kata: <b>1.</b> baca kalimatnya → <b>2.</b> cari petunjuk → <b>3.</b> tebak arti → <b>4.</b> cek kamus.</p><p><i>“Nino <b>cermat</b>. Ia memeriksa jawaban satu per satu.”</i> Berarti cermat = teliti.</p><h3>🃏 Klik kartu kata</h3><div class="grid kartu">${KOSA.map(k=>`<button class="tile y kecil" data-k="${k[0]}">${k[1]}<br>${k[0]}</button>`).join('')}</div>`;
+ mini(el,'“Tanpa disuruh, Ayu mengambil sapu.” Sikap Ayu disebut…',['inisiatif','jadwal','efisien'],0,'Hebat! “Tanpa disuruh” adalah petunjuknya.')}},
+{nama:'Menyimpulkan',judul:'🎁 Menyimpulkan Isi Teks',art:'juara',isi:el=>{el.innerHTML=`<p><b>Kesimpulan</b> = ringkasan isi bacaan dengan bahasamu sendiri.</p><div class="grid"><div class="tile">📖 <b>1</b><br>Baca teks dengan cermat.</div><div class="tile y">🔎 <b>2</b><br>Cari ide pokok tiap paragraf.</div><div class="tile gr">🧩 <b>3</b><br>Gabungkan jadi kalimat baru.</div></div><h3>🚫 Hati-hati! Klik contoh salah:</h3><div class="row"><button class="w salahum" data-j="Hanya menyalin satu kalimat.">❌ Menyalin satu kalimat saja</button><button class="w salahum" data-j="Menambah pendapat yang tidak ada di teks.">❌ Menambah pendapat sendiri</button></div><div class="fb" id="fs"></div>`;
+ $$('.salahum').forEach(b=>b.onclick=()=>umpan($('#fs'),1,b.dataset.j+' Kesimpulan harus memuat inti teks tanpa mengubah makna.'));
+ mini(el,'Kesimpulan terbaik untuk “Ani menabung setiap hari. Ia membeli buku dengan uangnya sendiri.”',['Ani rajin menabung sehingga bisa membeli buku sendiri','Ani menabung setiap hari','Ani anak terkaya'],0,'Tepat! Dua informasi utama digabung tanpa pendapat baru.')}}];
+function materi(i=0){slide('m',M,i,['🕵️ Mulai Petualangan',()=>alur()])}
+/* ---------- PETUALANGAN ---------- */
+const ketemu=new Set();
+const T=[
+{nama:'Stimulasi',judul:'🎈 Tahap 1: Stimulasi',art:'kamar',isi:(el,tuntas)=>{el.innerHTML=`<p>Lihat gambar Dina. Apa tandanya anak “sudah besar”? Klik tiap pertanyaan untuk membuka petunjuk.</p><div class="row">${[['🛏️ Apa yang bisa kamu rapikan sendiri?','Tempat tidur, meja belajar, dan rak buku.'],['🎒 Bagaimana kamu bersiap ke sekolah?','Menyiapkan bekal, botol minum, dan tas.'],['👧 Siapa yang bisa kamu bantu?','Adik, ayah, ibu, atau teman.']].map(a=>`<button class="b petunjuk" data-j="${a[1]}">${a[0]}</button>`).join('')}</div><div class="fb" id="f"></div>`;
+ const s=new Set();$$('.petunjuk').forEach(b=>b.onclick=()=>{umpan($('#f'),1,'Petunjuk: '+b.dataset.j);s.add(b.textContent);if(s.size===3)tuntas()})}},
+{nama:'Identifikasi Masalah',judul:'❓ Tahap 2: Identifikasi Masalah',art:'detektif',isi:(el,tuntas)=>{el.innerHTML=`<p>Detektif punya misi! Pilih pertanyaan yang ingin kamu pecahkan dari bacaan nanti.</p><div class="row">${['💡 Apa ide pokok tiap paragraf?','🔤 Apa arti kata “mandiri”?','🎁 Apa kesimpulan cerita Dina?'].map(q=>`<button class="w misi">${q}</button>`).join('')}</div><div class="fb" id="f"></div>`;
+ $$('.misi').forEach(b=>b.onclick=()=>{b.className='g misi';umpan($('#f'),1,'Misi dipilih! Ayo cari jawabannya di bacaan.');tuntas()})}},
+{nama:'Pengumpulan Data',judul:'📚 Tahap 3: Pengumpulan Data',art:'buku',isi:(el,tuntas)=>{el.innerHTML=`<p><b>Mode Detektif 🔍:</b> klik <b>kalimat utama</b> di tiap paragraf. Kata <span class="kata">ungu</span> bisa diklik untuk melihat artinya.</p><div class="fb" id="f"></div>${TEKS.map((p,i)=>`<div class="tile" style="margin-bottom:10px">${ART[p.art]()}${paragraf(i,'r')}</div>`).join('')}<p id="hit"></p>`;
+ const hit=()=>{$('#hit').innerHTML=`<b>⭐ Kalimat utama ditemukan: ${ketemu.size}/3</b>`;if(ketemu.size===3)tuntas()};ketemu.forEach(k=>$('#r'+k).classList.add('utama'));hit();
+ el.querySelectorAll('.s').forEach(s=>s.onclick=e=>{if(e.target.closest('.kata'))return;const ok=TEKS[s.dataset.p].s[s.dataset.s][1]===1;if(ok){s.classList.add('utama');ketemu.add(s.dataset.p+'-'+s.dataset.s)}umpan($('#f'),ok,ok?'Kalimat utama ditemukan!':'Itu kalimat penjelas. Cari kalimat yang paling umum.');hit()})}},
+{nama:'Pengolahan Data',judul:'🧩 Tahap 4: Pengolahan Data',art:'lampu',isi:(el,tuntas)=>{let n=0;const cek=()=>{if(++n===3)tuntas()};el.innerHTML='<p>Jawab tiga pertanyaan dari bacaan Dina.</p>';
+ mini(el,'Siapa yang ditemani Dina membaca?',['Bimo, adiknya','Ibu','Temannya'],0,'Benar! Ada di paragraf 2.',cek);
+ mini(el,'Kapan Dina tidur?',['Pukul 21.00','Pukul 05.30','Pukul 12.00'],0,'Benar! Ada di paragraf 3.',cek);
+ mini(el,'“Dina telaten menunjuk huruf.” Telaten artinya…',['sabar dan teliti','cepat marah','malas'],0,'Tepat! Telaten = sabar dan teliti.',cek)}},
+{nama:'Pembuktian',judul:'🔍 Tahap 5: Pembuktian',art:'detektif',isi:(el,tuntas)=>{const C=[['Dina belajar mandiri',['0-0']],['Dina menemani Bimo membaca',['1-1']],['Kesimpulan cerita Dina',['2-2']]];
+ el.innerHTML=`<p>Klik <b>Buktikan di Teks</b> untuk melihat bukti jawabanmu.</p>${C.map((c,i)=>`<div class="row"><button class="b step" data-c="${i}">🔍 Buktikan di Teks</button><span>${c[0]}</span></div>`).join('')}<div class="fb" id="f"></div>${TEKS.map((p,i)=>`<div class="tile" style="margin-bottom:8px">${paragraf(i,'v')}</div>`).join('')}`;
+ const s=new Set();$$('[data-c]').forEach(b=>b.onclick=()=>{const i=+b.dataset.c;el.querySelectorAll('.s').forEach(x=>x.classList.remove('bukti'));C[i][1].forEach(k=>$('#v'+k).classList.add('bukti'));$('#v'+C[i][1][0]).scrollIntoView({behavior:'smooth',block:'center'});umpan($('#f'),1,'Buktinya disorot ungu. Cocok dengan jawabanmu?');b.className='g step';s.add(i);if(s.size===3)tuntas()})}},
+{nama:'Kesimpulan',judul:'🏆 Tahap 6: Menarik Kesimpulan',art:'juara',isi:(el,tuntas)=>{el.innerHTML='<p>Pilih kesimpulan yang paling tepat untuk cerita Dina.</p>';
+ mini(el,'Kesimpulan cerita Dina…',['Dina sudah besar karena mandiri, bertanggung jawab, dan disiplin','Dina membaca buku untuk Bimo','Dina pasti menjadi juara kelas'],0,'Luar biasa! Kesimpulanmu memuat inti cerita tanpa pendapat tambahan.',()=>{tuntas();bunyi('selesai')});
+ el.insertAdjacentHTML('beforeend','<h3>📝 Refleksi</h3><p>Satu hal yang ingin kulakukan sendiri mulai besok adalah… (ceritakan pada temanmu!)</p>')}}];
+function alur(i=0){slide('t',T,i,['🎯 Ke Kuis',()=>kuis()])}
+/* ---------- KUIS 5 SOAL ---------- */
+const SOAL=[
+['kamar','Ide pokok','Ide pokok adalah…',['hal utama yang dibahas paragraf','judul buku','nama tokoh'],'Ide pokok adalah gagasan utama paragraf.'],
+['detektif','Kalimat utama','“Edo anak rajin. Ia menyapu. Ia mencuci sepatu.” Kalimat utamanya…',['Edo anak rajin.','Ia menyapu.','Ia mencuci sepatu.'],'Dua kalimat lain adalah contoh kerajinan Edo.'],
+['bekal','Informasi penting','“Pada Sabtu pagi, warga membersihkan selokan.” Jawaban untuk KAPAN…',['Sabtu pagi','selokan','warga'],'Kapan menanyakan waktu.'],
+['lampu','Kosakata','Arti kata “mandiri” adalah…',['mampu melakukan sendiri','selalu dibantu','suka bermain'],'Mandiri berarti tidak selalu bergantung pada orang lain.'],
+['juara','Kesimpulan','Kesimpulan yang baik ditulis dengan…',['bahasa sendiri tanpa mengubah makna','menyalin satu kalimat','menambah pendapat baru'],'Kesimpulan merangkum inti teks.']];
+function kuis(){let i=0,skor=0;const tampil=()=>{
+ if(i===SOAL.length){const b=skor>=5?3:skor>=3?2:1;tandai('kuis');bunyi('selesai');app.innerHTML=`<div class="card center">${ART.juara()}<h1>${'⭐'.repeat(b)}</h1><h2>Nilaimu ${skor*20} (${skor}/5 benar)</h2><p>${b===3?'Hebat, Detektif Ulung!':b===2?'Bagus! Sedikit lagi jadi Detektif Ulung.':'Tetap semangat! Baca materi lalu coba lagi.'}</p><div class="row center"><button class="big g" id="lagi">🔁 Main Lagi</button><button class="big b" data-go="materi">📚 Baca Materi</button></div></div>`;$('#lagi').onclick=kuis;return}
+ const q=SOAL[i];app.innerHTML=`<div class="card center"><div class="prog"><i style="width:${i/5*100}%"></i></div><p><span class="chip">Soal ${i+1} dari 5</span> ⭐ ${skor}</p>${ART[q[0]]()}<h2>${q[2]}</h2></div><div class="card"><div id="ops"></div><div class="fb" id="f"></div></div><div class="row center"><button class="big g hide" id="next">Lanjut ➡️</button></div>`;
+ acak(q[3].map((t,j)=>[t,j])).forEach(([t,j])=>{const b=document.createElement('button');b.className='opsi';b.textContent=t;b.dataset.j=j;b.onclick=()=>{const ok=j===0;if(ok)skor++;$$('#ops button').forEach(x=>{x.disabled=true;if(x.dataset.j==='0')x.classList.add('benar')});if(!ok)b.classList.add('salah');umpan($('#f'),ok,(ok?'Benar! ':`Belum tepat. Jawabannya: <b>${q[3][0]}</b>. `)+q[4]);$('#next').classList.remove('hide')};$('#ops').append(b)});
+ $('#next').onclick=()=>{i++;tampil();scrollTo(0,0)}};tampil()}
+/* ---------- NAVIGASI ---------- */
+const HAL={home,materi:()=>materi(),alur:()=>alur(),kuis};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){if(dlg.open)dlg.close();HAL[g.dataset.go]();scrollTo(0,0)}const k=e.target.closest('[data-k]');if(k)kartu(k.dataset.k)});
+progres();home();
+</script>
+</body>
+</html>
